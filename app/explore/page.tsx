@@ -1,7 +1,6 @@
 import { createClient } from '@/lib/supabase';
 import SnippetCard from '@/components/SnippetCard';
 
-// Принудительно запрашиваем данные при каждом визите
 export const dynamic = 'force-dynamic';
 
 export default async function ExplorePage() {
