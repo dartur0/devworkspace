@@ -1,45 +1,63 @@
 # DevWorkspace
 
-DevWorkspace is a web-based code snippet manager and AI prompt repository. It features an interactive editor, automatic AI-based code tagging, and a public directory for shared snippets.
+A web-based code snippet manager and AI prompt repository. It has an IDE-like editor, automatic AI tagging of code, and a public catalog of shared snippets.
 
-## Live Demo
-* **URL:** [https://devworkspace-chi.vercel.app](https://devworkspace-chi.vercel.app)
+**Live demo:** https://devworkspace-chi.vercel.app
 
-## Tech Stack
+![Editor](docs/editor.png)
 
-* **Framework:** Next.js 15 (App Router, Server Actions)
-* **Language:** TypeScript
-* **Database:** Supabase (PostgreSQL, Row Level Security)
-* **Editor:** Monaco Editor
-* **AI Integration:** OpenAI API
-* **Styling:** Tailwind CSS, Lucide Icons
-* **Deployment:** Vercel
+| Public catalog | AI tagging |
+| --- | --- |
+| ![Catalog](docs/catalog.png) | ![AI tags](docs/ai-tags.png) |
 
-## Key Features
+## Features
 
-* **Interactive Code Editor:** Monaco Editor integration with syntax highlighting.
-* **AI Auto-Tagging:** Automated code analysis and tag generation via Server Actions.
-* **Public Catalog:** Server-side fetched public code snippet feed from PostgreSQL.
-* **Security:** Table protection managed through Supabase Row Level Security (RLS).
+- **Interactive code editor:** Monaco Editor (the engine behind VS Code) with syntax highlighting
+- **AI auto-tagging:** the code is analysed on the server with the OpenAI API and context-aware tags are generated
+- **Public catalog:** snippets are fetched on the server (SSR) from PostgreSQL
+- **Security:** access to tables is controlled with Supabase Row Level Security (RLS) policies; the OpenAI key never reaches the browser
 
-## Getting Started
+## Tech stack
 
-1. **Clone the repository:**
+| Layer | Technologies |
+| --- | --- |
+| Framework | Next.js 15 (App Router, Server Actions), React |
+| Language | TypeScript |
+| Database | Supabase (PostgreSQL, Row Level Security) |
+| Editor | Monaco Editor |
+| AI | OpenAI API |
+| Styling | Tailwind CSS, Lucide Icons |
+| Deployment | Vercel (CI/CD on every push) |
+
+## Getting started
+
+1. Clone the repository and install dependencies:
+
    ```bash
-   git clone [https://github.com/dartur0/devworkspace.git](https://github.com/dartur0/devworkspace.git)
+   git clone https://github.com/dartur0/devworkspace.git
    cd devworkspace
-
-2. **Install dependencies:**
-   ```bash
    npm install
-   
-3. **Configure environment variables:**
-Create a .env.local file in the root directory and add the following keys:
-   ```bash
-    NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-    NEXT_SUPABASE_ANON_KEY=your_supabase_anon_key
-    OPENAI_API_KEY=your_openai_api_key
+   ```
 
-4. **Run the development server:**
+2. Create a `.env.local` file in the project root:
+
    ```bash
-    npm run dev
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+   NEXT_SUPABASE_ANON_KEY=your_supabase_anon_key
+   OPENAI_API_KEY=your_openai_api_key
+   ```
+
+3. Start the dev server and open http://localhost:3000:
+
+   ```bash
+   npm run dev
+   ```
+
+## Database
+
+Create a Supabase project and add a `snippets` table with Row Level Security enabled. Public snippets should be readable by everyone, while writes should be restricted by RLS policies. (Add your SQL schema to `supabase/schema.sql` and link it here.)
+
+## Notes
+
+- The demo uses the Supabase free tier. If the project has been idle, the first request can be slow.
+- Never commit `.env.local`; the OpenAI key is used only in Server Actions.
