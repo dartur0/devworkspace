@@ -4,12 +4,6 @@ A web-based code snippet manager and AI prompt repository. It has an IDE-like ed
 
 **Live demo:** https://devworkspace-chi.vercel.app
 
-![Editor](docs/editor.png)
-
-| Public catalog | AI tagging |
-| --- | --- |
-| ![Catalog](docs/catalog.png) | ![AI tags](docs/ai-tags.png) |
-
 ## Features
 
 - **Interactive code editor:** Monaco Editor (the engine behind VS Code) with syntax highlighting
